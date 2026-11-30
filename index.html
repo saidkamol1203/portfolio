@@ -523,8 +523,12 @@
                         <input type="text" id="senderName" placeholder="Masalan: Jasur" required>
                     </div>
                     <div class="form-group">
-                        <label for="senderContact">Telegram yoki Telefon</label>
-                        <input type="text" id="senderContact" placeholder="@username yoki +998..." required>
+                        <label for="senderPhone">Telefon raqamingiz</label>
+                        <input type="tel" id="senderPhone" placeholder="+998 90 123 45 67" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="senderTelegram">Telegram username</label>
+                        <input type="text" id="senderTelegram" placeholder="@username" required>
                     </div>
                     <div class="form-group">
                         <label for="senderMsg">Loyiha haqida qisqacha</label>
@@ -642,8 +646,13 @@
             const originalText = submitBtn.innerHTML;
 
             const name = document.getElementById('senderName').value.trim();
-            const contact = document.getElementById('senderContact').value.trim();
+            const phone = document.getElementById('senderPhone').value.trim();
+            let telegram = document.getElementById('senderTelegram').value.trim();
             const message = document.getElementById('senderMsg').value.trim();
+
+            if (telegram && !telegram.startsWith('@') && !telegram.startsWith('http')) {
+                telegram = '@' + telegram;
+            }
 
             if (!TELEGRAM_BOT_TOKEN || TELEGRAM_BOT_TOKEN.includes("BU_YERGA") || !TELEGRAM_CHAT_ID || TELEGRAM_CHAT_ID.includes("BU_YERGA")) {
                 showToast("Avval BOT_TOKEN va CHAT_ID ni kiriting!");
@@ -659,7 +668,8 @@
             const text =
                 `🚀 <b>Portfoliodan yangi xabar!</b>\n\n` +
                 `👤 <b>Ism:</b> ${escapeHtml(name)}\n` +
-                `📞 <b>Aloqa:</b> ${escapeHtml(contact)}\n` +
+                `📞 <b>Telefon:</b> ${escapeHtml(phone)}\n` +
+                `✈️ <b>Telegram:</b> ${escapeHtml(telegram)}\n` +
                 `💬 <b>Xabar:</b>\n${escapeHtml(message)}`;
 
             submitBtn.disabled = true;
@@ -685,7 +695,7 @@
                     throw new Error(data.description || "Telegram API xatoligi");
                 }
             } catch (error) {
-                showToast("Xatolik! Token, Chat ID yoki internetni tekshiring.");
+                showToast("Xatolik! Qaytadan urinib ko'ring.");
                 console.error("Telegram Error:", error);
             } finally {
                 submitBtn.disabled = false;
