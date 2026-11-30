@@ -4,18 +4,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Saidkamol — Full-Stack Developer</title>
+    <title>Saidkamol Mirzaahmedov — Full-Stack Developer</title>
+    <meta name="description"
+        content="Saidkamol Mirzaahmedov — Full-Stack dasturchi. Python, Django, React, PostgreSQL. Web ilovalar, test tizimlari va backend yechimlar.">
+    <meta name="theme-color" content="#050505">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Saidkamol — Full-Stack Developer">
+    <meta property="og:description"
+        content="Zamonaviy web ilovalar, test tizimlari va backend yechimlar. Loyihalarim bilan tanishing.">
+    <meta property="og:url" content="https://portfolei.netlify.app/">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <noscript>
+        <style>
+            .reveal {
+                opacity: 1;
+                transform: none;
+                filter: none
+            }
+
+            .loader {
+                display: none
+            }
+        </style>
+    </noscript>
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-    <!-- Favicon -->
+
     <link rel="icon" type="image/svg+xml"
         href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f97316'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='38' fill='%23000'%3ES%3C/text%3E%3C/svg%3E">
-    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js" defer></script>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body class="bg-grid">
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span class="iconify" data-icon="lucide:check-circle"></span>
+        <span id="toastMsg">Nusxalandi!</span>
+    </div>
 
     <!-- Loading Screen -->
     <div class="loader" id="loader">
@@ -40,15 +73,15 @@
     <!-- Navbar -->
     <nav class="navbar" id="navbar">
         <a href="#" class="logo">
-            <span class="logo-main">Said<span class="logo-orange">kamol</span></span>
+            <span class="logo-main">Said<span class="logo-orange">kamol</span><span class="logo-dot">.</span></span>
         </a>
         <ul class="nav-links">
             <li><a href="#about">Men haqimda</a></li>
             <li><a href="#skills">Ko'nikmalar</a></li>
             <li><a href="#projects">Loyihalar</a></li>
-            <li><a href="#contact" class="nav-cta">Aloqa</a></li>
+            <li><a href="#contact" class="nav-cta">Bog'lanish</a></li>
         </ul>
-        <button class="mobile-toggle" id="mobileToggle">
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Menyu">
             <span class="iconify" data-icon="lucide:menu"></span>
         </button>
     </nav>
@@ -56,34 +89,42 @@
     <!-- Hero -->
     <section class="hero" id="hero">
         <div class="hero-stars" id="heroStars"></div>
-        <img src="https://z-cdn-media.chatglm.cn/files/5bfb752f-47aa-4552-b878-1194f51d367f.png?auth_key=1884654338-e71f3c6ce575486aaf22e8387eed19d2-0-bc4c9f98e57cacefe40e5531b7a64c3b"
-            alt="Hero" class="hero-bg">
+        <div class="hero-glow-orb"></div>
+        <img fetchpriority="high"
+            src="https://z-cdn-media.chatglm.cn/files/5bfb752f-47aa-4552-b878-1194f51d367f.png?auth_key=1884654338-e71f3c6ce575486aaf22e8387eed19d2-0-bc4c9f98e57cacefe40e5531b7a64c3b"
+            alt="" aria-hidden="true" class="hero-bg">
         <div class="hero-overlay"></div>
         <div class="hero-vignette"></div>
 
         <div class="hero-content">
             <div class="hero-badge">
                 <div class="dot"></div>
-                Ishlashga tayyor
+                Yangi loyihalar uchun ochiq
             </div>
             <h1 class="hero-title">Saidkamol<br><em>Mirzaahmedov</em></h1>
-            <p class="hero-desc">Full-Stack dasturchi. Zamonaviy web ilovalar, test tizimlari va backend yechimlar
-                yaratishda tajribaga ega.</p>
+
+            <div class="typing-wrapper">
+                <span class="typing-prefix">&gt;_</span>
+                <span id="typingText" class="typing-text"></span><span class="typing-cursor">|</span>
+            </div>
+
+            <p class="hero-desc">Zamonaviy web ilovalar, yuqori yuklamali test tizimlari va ishonchli backend
+                arxitekturalarini yarataman.</p>
             <div class="hero-buttons">
                 <a href="#projects" class="btn-primary">
-                    Loyihalarim
+                    Loyihalarimni ko'rish
                     <span class="iconify" data-icon="lucide:arrow-right"></span>
                 </a>
-                <a href="#contact" class="btn-outline">
+                <a href="cv.pdf" download class="btn-outline">
                     <span class="iconify" data-icon="lucide:download"></span>
-                    CV yuklash
+                    Rezyume (CV)
                 </a>
             </div>
         </div>
 
         <div class="scroll-indicator">
-            <span class="iconify" data-icon="lucide:chevron-down" style="font-size:20px;color:var(--orange);"></span>
-            <span>Pastga</span>
+            <span class="iconify" data-icon="lucide:mouse" style="font-size:20px;color:var(--orange);"></span>
+            <span>Pastga aylantiring</span>
         </div>
     </section>
 
@@ -91,30 +132,28 @@
     <div class="marquee-section">
         <div class="marquee-track">
             <span class="marquee-item"><span class="marquee-dot"></span>Python</span>
-            <span class="marquee-item"><span class="marquee-dot"></span>Django</span>
-            <span class="marquee-item"><span class="marquee-dot"></span>JavaScript</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>Django & DRF</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>JavaScript (ES6+)</span>
             <span class="marquee-item"><span class="marquee-dot"></span>React</span>
             <span class="marquee-item"><span class="marquee-dot"></span>PostgreSQL</span>
-            <span class="marquee-item"><span class="marquee-dot"></span>HTML / CSS</span>
-            <span class="marquee-item"><span class="marquee-dot"></span>SQLite</span>
-            <span class="marquee-item"><span class="marquee-dot"></span>MySQL</span>
-            <span class="marquee-item"><span class="marquee-dot"></span>Git</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>HTML5 / CSS3</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>Docker</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>MySQL / SQLite</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>Git & GitHub</span>
             <span class="marquee-item"><span class="marquee-dot"></span>REST API</span>
-            <span class="marquee-item"><span class="marquee-dot"></span>Linux</span>
-            <span class="marquee-item"><span class="marquee-dot"></span>OOP</span>
-            <!-- Duplicate for seamless loop -->
+            <span class="marquee-item"><span class="marquee-dot"></span>Linux Server</span>
+            <!-- Duplicate -->
             <span class="marquee-item"><span class="marquee-dot"></span>Python</span>
-            <span class="marquee-item"><span class="marquee-dot"></span>Django</span>
-            <span class="marquee-item"><span class="marquee-dot"></span>JavaScript</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>Django & DRF</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>JavaScript (ES6+)</span>
             <span class="marquee-item"><span class="marquee-dot"></span>React</span>
             <span class="marquee-item"><span class="marquee-dot"></span>PostgreSQL</span>
-            <span class="marquee-item"><span class="marquee-dot"></span>HTML / CSS</span>
-            <span class="marquee-item"><span class="marquee-dot"></span>SQLite</span>
-            <span class="marquee-item"><span class="marquee-dot"></span>MySQL</span>
-            <span class="marquee-item"><span class="marquee-dot"></span>Git</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>HTML5 / CSS3</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>Docker</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>MySQL / SQLite</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>Git & GitHub</span>
             <span class="marquee-item"><span class="marquee-dot"></span>REST API</span>
-            <span class="marquee-item"><span class="marquee-dot"></span>Linux</span>
-            <span class="marquee-item"><span class="marquee-dot"></span>OOP</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>Linux Server</span>
         </div>
     </div>
 
@@ -124,15 +163,29 @@
             <div class="about-text reveal">
                 <div class="section-header">
                     <p class="section-label">Men haqimda</p>
-                    <h2 class="section-title">Kod yozish — <br><em>biznes</em> qurish</h2>
+                    <h2 class="section-title">Kod yozish — <br><em>muammolarga</em> yechim</h2>
                 </div>
-                <p class="about-highlight">Dasturlash — bu mening kasbim emas, hayot tarzim. Har kuni yangi
-                    texnologiyalarni o'rganib, amaliyotga tatbiq etaman.</p>
-                <p>Operatsion tizimlardan tortib web dasturlashgacha bo'lgan ko'plab sohalarda chuqur bilimlarga egaman.
-                    Yaratgan loyihalarim odamlarga haqiqiy foyda keltiradi — xususan, Sinov Tizimi loyiham talabalarning
-                    bilimini tekshirishda katta yordam beradi.</p>
-                <p>Quyosh botishidagi tinchlik — katta loyihalarni bajarishdan oldin ruhiy muvozanatni saqlashning
-                    kaliti deb hisoblayman.</p>
+                <p class="about-highlight">Dasturlash — bu shunchaki kod satrlari emas, balki g'oyalarni real
+                    ishlaydigan raqamli mahsulotlarga aylantirish san'atidir.</p>
+                <p>Operatsion tizimlar arxitekturasidan tortib zamonaviy web platformalargacha chuqur bilimlarga egaman.
+                    Yaratgan tizimlarim — xususan, <strong>Sinov Tizimi</strong> va <strong>Zakovat</strong>
+                    platformalari yuzlab talabalar va foydalanuvchilarga o'z bilimlarini baholashda yordam bermoqda.</p>
+
+                <!-- Mini Timeline -->
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <span class="timeline-year">2024 — Hozir</span>
+                        <h4>Full-Stack Dasturchi & Freelancer</h4>
+                        <p>Ta'lim platformalari, test tizimlari va biznes web-ilovalarini noldan ishlab chiqish.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">2021 — 2024</span>
+                        <h4>Python & Backend Dasturlash</h4>
+                        <p>Django, REST API, ma'lumotlar bazasi arxitekturasi va tizim xavfsizligi bo'yicha chuqur
+                            amaliyot.</p>
+                    </div>
+                </div>
+
                 <div class="stats-row">
                     <div class="stat-item">
                         <h3><span class="counter" data-target="5">0</span>+</h3>
@@ -140,76 +193,111 @@
                     </div>
                     <div class="stat-item">
                         <h3><span class="counter" data-target="20">0</span>+</h3>
-                        <p>Loyihalar</p>
+                        <p>Tugallangan loyiha</p>
                     </div>
                     <div class="stat-item">
                         <h3><span class="counter" data-target="500">0</span>+</h3>
-                        <p>Foydalanuvchi</p>
+                        <p>Faol foydalanuvchi</p>
                     </div>
                 </div>
             </div>
+
             <div class="about-image-wrapper reveal delay-200">
                 <div class="about-image-main">
-                    <img src="https://z-cdn-media.chatglm.cn/files/8ed9a94b-f4e5-4bd4-84fc-15637065c755.jpg?auth_key=1884653236-44ef65cf28cf43c2b39ea2641a859c18-0-170a732f8d919fbdbcf168deb65e208d"
-                        alt="About">
+                    <img loading="lazy"
+                        src="https://z-cdn-media.chatglm.cn/files/8ed9a94b-f4e5-4bd4-84fc-15637065c755.jpg?auth_key=1884653236-44ef65cf28cf43c2b39ea2641a859c18-0-170a732f8d919fbdbcf168deb65e208d"
+                        alt="Saidkamol">
                 </div>
                 <div class="about-image-secondary">
-                    <img src="https://z-cdn-media.chatglm.cn/files/5bfb752f-47aa-4552-b878-1194f51d367f.png?auth_key=1884654338-e71f3c6ce575486aaf22e8387eed19d2-0-bc4c9f98e57cacefe40e5531b7a64c3b"
-                        alt="Secondary">
+                    <img loading="lazy"
+                        src="https://z-cdn-media.chatglm.cn/files/5bfb752f-47aa-4552-b878-1194f51d367f.png?auth_key=1884654338-e71f3c6ce575486aaf22e8387eed19d2-0-bc4c9f98e57cacefe40e5531b7a64c3b"
+                        alt="Workspace">
                 </div>
                 <div class="floating-card">
                     <div class="fc-top">
                         <div class="fc-dot"></div>
-                        <p>Joriy holat</p>
+                        <p>Asosiy yo'nalish</p>
                     </div>
-                    <h4>Full-Stack Dev</h4>
+                    <h4>Python / Django / React</h4>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Skills -->
+    <!-- Skills (Bento Grid) -->
     <section class="skills-section" id="skills">
         <div class="skills-inner">
             <div class="section-header reveal">
-                <p class="section-label">Ko'nikmalar</p>
-                <h2 class="section-title">Texnik <em>vositalarim</em></h2>
+                <p class="section-label">Texnologiyalar</p>
+                <h2 class="section-title">Texnik <em>stek</em> va vositalar</h2>
             </div>
-            <div class="skills-grid">
-                <div class="skill-card reveal delay-100">
+
+            <div class="bento-grid">
+                <!-- Backend (Katta karta) -->
+                <div class="skill-card bento-large reveal delay-100">
+                    <div class="skill-header-row">
+                        <div class="skill-icon">
+                            <span class="iconify" data-icon="lucide:server"></span>
+                        </div>
+                        <span class="skill-badge">Asosiy kuch</span>
+                    </div>
+                    <h3>Backend Arxitektura</h3>
+                    <p>Yuqori tezlikda ishlovchi, xavfsiz va kengayuvchan server tizimlari, murakkab biznes mantiq hamda
+                        RESTful API'larni loyihalash.</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Django</span>
+                        <span class="skill-tag">Django REST Framework</span>
+                        <span class="skill-tag">OOP</span>
+                        <span class="skill-tag">Auth & JWT</span>
+                    </div>
+                </div>
+
+                <!-- Frontend -->
+                <div class="skill-card reveal delay-200">
                     <div class="skill-icon">
                         <span class="iconify" data-icon="lucide:layout-dashboard"></span>
                     </div>
                     <h3>Frontend</h3>
-                    <p>Foydalanuvchiga qulay va tezkor interfeyslar yaratish.</p>
+                    <p>Barcha qurilmalarga moslashuvchan, tezkor va zamonaviy interfeyslar yaratish.</p>
                     <div class="skill-tags">
-                        <span class="skill-tag">HTML/CSS</span>
-                        <span class="skill-tag">JavaScript</span>
                         <span class="skill-tag">React</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">HTML5 / CSS3</span>
+                        <span class="skill-tag">Responsive UI</span>
                     </div>
                 </div>
-                <div class="skill-card reveal delay-200">
-                    <div class="skill-icon">
-                        <span class="iconify" data-icon="lucide:server"></span>
-                    </div>
-                    <h3>Backend</h3>
-                    <p>Ishonchli va xavfsiz server tomoni dasturlash.</p>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Python</span>
-                        <span class="skill-tag">Django</span>
-                        <span class="skill-tag">REST API</span>
-                    </div>
-                </div>
+
+                <!-- Database -->
                 <div class="skill-card reveal delay-300">
                     <div class="skill-icon">
                         <span class="iconify" data-icon="lucide:database"></span>
                     </div>
                     <h3>Ma'lumotlar bazasi</h3>
-                    <p>Ma'lumotlarni samarali saqlash va boshqarish.</p>
+                    <p>Ma'lumotlarni optimal strukturalash, so'rovlarni tezlashtirish va xavfsiz saqlash.</p>
                     <div class="skill-tags">
                         <span class="skill-tag">PostgreSQL</span>
-                        <span class="skill-tag">SQLite</span>
                         <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">SQLite</span>
+                    </div>
+                </div>
+
+                <!-- DevOps & OS (Katta karta) -->
+                <div class="skill-card bento-large reveal delay-400">
+                    <div class="skill-header-row">
+                        <div class="skill-icon">
+                            <span class="iconify" data-icon="lucide:terminal"></span>
+                        </div>
+                        <span class="skill-badge">Infratuzilma</span>
+                    </div>
+                    <h3>Tizimlar va Deploy</h3>
+                    <p>Loyihalarni serverlarga joylashtirish (Vercel, Netlify, Linux VPS), versiyalarni nazorat qilish
+                        va operatsion tizimlar darajasida optimallashtirish.</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Linux</span>
+                        <span class="skill-tag">Git / GitHub</span>
+                        <span class="skill-tag">Vercel & Netlify</span>
+                        <span class="skill-tag">Operatsion tizimlar</span>
                     </div>
                 </div>
             </div>
@@ -218,199 +306,372 @@
 
     <!-- Projects -->
     <section class="section" id="projects">
-        <div class="section-header reveal">
-            <p class="section-label">Loyihalar</p>
-            <h2 class="section-title">Tanlangan <em>ishlarim</em></h2>
+        <div class="projects-top-bar reveal">
+            <div class="section-header" style="margin-bottom:0;">
+                <p class="section-label">Portfolio</p>
+                <h2 class="section-title">Tanlangan <em>loyihalarim</em></h2>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="filter-buttons" id="filterButtons">
+                <button class="filter-btn active" data-filter="all">Barchasi (3)</button>
+                <button class="filter-btn" data-filter="fullstack">Full-Stack</button>
+                <button class="filter-btn" data-filter="frontend">Frontend & UI</button>
+            </div>
         </div>
 
-        <!-- 1. Sinov Tizimi -->
-        <a href="https://test-3bvu.vercel.app/" target="_blank" rel="noopener noreferrer"
-            class="featured-project reveal">
-            <div class="featured-inner">
-                <div class="featured-image">
-                    <img src="https://z-cdn-media.chatglm.cn/files/e04e13f6-5191-49b2-9d6a-37b92bdaf9aa.png?auth_key=1884653657-3440a3f30d79483ca4c8a5006a1c69a1-0-202f29d0af82a6491fab7459424b9098"
-                        alt="Sinov Tizimi">
-                    <div class="featured-image-badge">
-                        <div class="live-dot"></div>
-                        Demo mavjud
+        <div class="projects-list" id="projectsList">
+            <!-- 1. Sinov Tizimi -->
+            <div class="featured-project reveal" data-category="fullstack">
+                <div class="featured-inner">
+                    <div class="featured-image">
+                        <img loading="lazy"
+                            src="https://z-cdn-media.chatglm.cn/files/e04e13f6-5191-49b2-9d6a-37b92bdaf9aa.png?auth_key=1884653657-3440a3f30d79483ca4c8a5006a1c69a1-0-202f29d0af82a6491fab7459424b9098"
+                            alt="Sinov Tizimi">
+                        <div class="featured-image-badge">
+                            <div class="live-dot"></div>
+                            Jonli Demo
+                        </div>
                     </div>
-                </div>
-                <div class="featured-content">
-                    <div class="featured-label">
-                        <div class="dot"></div>
-                        Asosiy loyiha
-                    </div>
-                    <h3>Sinov <em>Tizimi</em></h3>
-                    <p>Fanlar bo'yicha testlar va aralash testlar imkoniyatiga ega to'liq test platformasi. Talabalar
-                        o'z bilimlarini mustaqil sinab ko'rishlari uchun mo'ljallangan.</p>
-                    <div class="featured-features">
-                        <div class="feature-item"><span class="iconify" data-icon="lucide:check-circle"></span>Fanlar
-                            bo'yicha testlar</div>
-                        <div class="feature-item"><span class="iconify" data-icon="lucide:check-circle"></span>Aralash
-                            testlar</div>
-                        <div class="feature-item"><span class="iconify" data-icon="lucide:check-circle"></span>40 daqiqa
-                            vaqt chegarasi</div>
-                        <div class="feature-item"><span class="iconify" data-icon="lucide:check-circle"></span>Qorong'u
-                            tema</div>
-                        <div class="feature-item"><span class="iconify"
-                                data-icon="lucide:check-circle"></span>Operatsion tizimlar</div>
-                        <div class="feature-item"><span class="iconify" data-icon="lucide:check-circle"></span>Python
-                            OOP & Asoslari</div>
-                    </div>
-                    <div class="featured-tech">
-                        <span>Python</span>
-                        <span>Django</span>
-                        <span>HTML/CSS</span>
-                        <span>JavaScript</span>
-                        <span>PostgreSQL</span>
-                    </div>
-                    <div class="featured-cta">
-                        Loyihani ko'rish
-                        <span class="iconify" data-icon="lucide:arrow-right"></span>
-                    </div>
-                </div>
-            </div>
-        </a>
-
-        <!-- 2. Zakovat -->
-        <a href="https://yangizakovat.vercel.app/" target="_blank" rel="noopener noreferrer"
-            class="featured-project reveal delay-100">
-            <div class="featured-inner">
-                <div class="featured-image">
-                    <img src="https://z-cdn-media.chatglm.cn/files/cbe851a2-3163-4a75-9d29-f288ae785a74.png?auth_key=1884745170-38c7c7b8133e4c6fab3569b15f9d3b83-0-3dfbad76f42ccfe6d14eb8d26069993a"
-                        alt="Zakovat">
-                    <div class="featured-image-badge">
-                        <div class="live-dot"></div>
-                        Demo mavjud
-                    </div>
-                </div>
-                <div class="featured-content">
-                    <div class="featured-label">
-                        <div class="dot"></div>
-                        Interaktiv platforma
-                    </div>
-                    <h3>Zakovat</h3>
-                    <p>Interaktiv test platformasi. Akkauttizatsiya tizimi, xavfsiz kirish va foydalanuvchi
-                        ma'lumotlarini qurilmada saqlash imkoniyati bilan.</p>
-                    <div class="featured-features">
-                        <div class="feature-item"><span class="iconify"
-                                data-icon="lucide:check-circle"></span>Ro'yxatdan o'tish tizimi</div>
-                        <div class="feature-item"><span class="iconify" data-icon="lucide:check-circle"></span>Email /
-                            Parol kirish</div>
-                        <div class="feature-item"><span class="iconify"
-                                data-icon="lucide:check-circle"></span>Ma'lumotlarni saqlash</div>
-                        <div class="feature-item"><span class="iconify" data-icon="lucide:check-circle"></span>Qorong'u
-                            dizayn</div>
-                    </div>
-                    <div class="featured-tech">
-                        <span>HTML/CSS</span>
-                        <span>JavaScript</span>
-                        <span>Auth System</span>
-                    </div>
-                    <div class="featured-cta">
-                        Loyihani ko'rish
-                        <span class="iconify" data-icon="lucide:arrow-right"></span>
+                    <div class="featured-content">
+                        <div class="featured-label">
+                            <div class="dot"></div>
+                            Full-Stack Platforma
+                        </div>
+                        <h3>Sinov <em>Tizimi</em></h3>
+                        <p>Fanlar bo'yicha va aralash testlarni topshirish imkoniyatiga ega to'liq avtomatlashtirilgan
+                            imtihon platformasi. Vaqt nazorati va natijalar tahlili bilan.</p>
+                        <div class="featured-features">
+                            <div class="feature-item"><span class="iconify"
+                                    data-icon="lucide:check-circle"></span>Fanlar & Aralash testlar</div>
+                            <div class="feature-item"><span class="iconify" data-icon="lucide:check-circle"></span>40
+                                daqiqalik taymer</div>
+                            <div class="feature-item"><span class="iconify"
+                                    data-icon="lucide:check-circle"></span>Python OOP & OS bazasi</div>
+                            <div class="feature-item"><span class="iconify"
+                                    data-icon="lucide:check-circle"></span>Qorong'u (Dark) interfeys</div>
+                        </div>
+                        <div class="featured-tech">
+                            <span>Python</span>
+                            <span>Django</span>
+                            <span>PostgreSQL</span>
+                            <span>JavaScript</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="https://test-3bvu.vercel.app/" target="_blank" rel="noopener noreferrer"
+                                class="featured-cta">
+                                Saytni ochish
+                                <span class="iconify" data-icon="lucide:external-link"></span>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
-        </a>
 
-        <!-- 3. O'quv Markaz -->
-        <a href="https://omarkaz.netlify.app/" target="_blank" rel="noopener noreferrer"
-            class="featured-project reveal delay-200">
-            <div class="featured-inner">
-                <div class="featured-image">
-                    <img src="https://z-cdn-media.chatglm.cn/files/03aa3d44-fd46-4fd1-9aea-4166b4ba2aa0.png?auth_key=1884745170-a8da983de4324dd28af25d0f799f65b1-0-0b92d47b72e6e338db62f73c26d48809"
-                        alt="O'quv Markaz">
-                    <div class="featured-image-badge">
-                        <div class="live-dot"></div>
-                        Demo mavjud
+            <!-- 2. Zakovat -->
+            <div class="featured-project reveal" data-category="fullstack">
+                <div class="featured-inner">
+                    <div class="featured-image">
+                        <img loading="lazy"
+                            src="https://z-cdn-media.chatglm.cn/files/cbe851a2-3163-4a75-9d29-f288ae785a74.png?auth_key=1884745170-38c7c7b8133e4c6fab3569b15f9d3b83-0-3dfbad76f42ccfe6d14eb8d26069993a"
+                            alt="Zakovat">
+                        <div class="featured-image-badge">
+                            <div class="live-dot"></div>
+                            Jonli Demo
+                        </div>
                     </div>
-                </div>
-                <div class="featured-content">
-                    <div class="featured-label">
-                        <div class="dot"></div>
-                        Ta'lim markazi
-                    </div>
-                    <h3>O'quv <em>Markaz</em></h3>
-                    <p>Professional ta'lim markazi uchun to'liq web sayt. Kurslar, o'qituvchilar va natijalar haqida
-                        batafsil ma'lumot bilan taqdimot.</p>
-                    <div class="featured-features">
-                        <div class="feature-item"><span class="iconify" data-icon="lucide:check-circle"></span>500+
-                            Muvaffaqiyatli talabalar</div>
-                        <div class="feature-item"><span class="iconify" data-icon="lucide:check-circle"></span>25+
-                            Professional kurslar</div>
-                        <div class="feature-item"><span class="iconify" data-icon="lucide:check-circle"></span>15+
-                            Tajribali o'qituvchilar</div>
-                        <div class="feature-item"><span class="iconify"
-                                data-icon="lucide:check-circle"></span>Shoshilinch bog'lanish</div>
-                    </div>
-                    <div class="featured-tech">
-                        <span>HTML/CSS</span>
-                        <span>JavaScript</span>
-                        <span>Responsive</span>
-                    </div>
-                    <div class="featured-cta">
-                        Loyihani ko'rish
-                        <span class="iconify" data-icon="lucide:arrow-right"></span>
+                    <div class="featured-content">
+                        <div class="featured-label">
+                            <div class="dot"></div>
+                            Intellektual Tizim
+                        </div>
+                        <h3>Zakovat <em>Platformasi</em></h3>
+                        <p>Interaktiv savol-javob va test tizimi. Foydalanuvchilarni ro'yxatdan o'tkazish, xavfsiz
+                            autentifikatsiya va natijalarni saqlash mexanizmiga ega.</p>
+                        <div class="featured-features">
+                            <div class="feature-item"><span class="iconify"
+                                    data-icon="lucide:check-circle"></span>Ro'yxatdan o'tish / Kirish</div>
+                            <div class="feature-item"><span class="iconify"
+                                    data-icon="lucide:check-circle"></span>Ma'lumotlar keshlanishi</div>
+                            <div class="feature-item"><span class="iconify"
+                                    data-icon="lucide:check-circle"></span>Tezkor javob tekshiruvi</div>
+                            <div class="feature-item"><span class="iconify"
+                                    data-icon="lucide:check-circle"></span>Zamonaviy Dark UI</div>
+                        </div>
+                        <div class="featured-tech">
+                            <span>JavaScript</span>
+                            <span>Auth System</span>
+                            <span>HTML5 / CSS3</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="https://yangizakovat.vercel.app/" target="_blank" rel="noopener noreferrer"
+                                class="featured-cta">
+                                Saytni ochish
+                                <span class="iconify" data-icon="lucide:external-link"></span>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
-        </a>
 
+            <!-- 3. O'quv Markaz -->
+            <div class="featured-project reveal" data-category="frontend">
+                <div class="featured-inner">
+                    <div class="featured-image">
+                        <img loading="lazy"
+                            src="https://z-cdn-media.chatglm.cn/files/03aa3d44-fd46-4fd1-9aea-4166b4ba2aa0.png?auth_key=1884745170-a8da983de4324dd28af25d0f799f65b1-0-0b92d47b72e6e338db62f73c26d48809"
+                            alt="O'quv Markaz">
+                        <div class="featured-image-badge">
+                            <div class="live-dot"></div>
+                            Jonli Demo
+                        </div>
+                    </div>
+                    <div class="featured-content">
+                        <div class="featured-label">
+                            <div class="dot"></div>
+                            Ta'lim & Biznes Sayt
+                        </div>
+                        <h3>O'quv <em>Markaz</em></h3>
+                        <p>Ta'lim markazi uchun konversiyaga yo'naltirilgan rasmiy web-sayt. Kurslar katalogi, mentorlar
+                            jamoasi va onlayn ariza qoldirish imkoniyati.</p>
+                        <div class="featured-features">
+                            <div class="feature-item"><span class="iconify" data-icon="lucide:check-circle"></span>25+
+                                Kurslar katalogi</div>
+                            <div class="feature-item"><span class="iconify" data-icon="lucide:check-circle"></span>15+
+                                Mentorlar profili</div>
+                            <div class="feature-item"><span class="iconify"
+                                    data-icon="lucide:check-circle"></span>Tezkor bog'lanish formasi</div>
+                            <div class="feature-item"><span class="iconify" data-icon="lucide:check-circle"></span>100%
+                                Mobil moslashuvchan</div>
+                        </div>
+                        <div class="featured-tech">
+                            <span>HTML5</span>
+                            <span>CSS3</span>
+                            <span>JavaScript</span>
+                            <span>Responsive</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="https://omarkaz.netlify.app/" target="_blank" rel="noopener noreferrer"
+                                class="featured-cta">
+                                Saytni ochish
+                                <span class="iconify" data-icon="lucide:external-link"></span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </section>
 
     <!-- Contact -->
     <section class="contact-section" id="contact">
         <div class="contact-inner">
-            <div class="contact-container reveal">
-                <p class="section-label" style="justify-content:center;">Aloqa</p>
-                <h2 class="section-title" style="margin-bottom:16px;">Yangi loyihangizni <br><em>birga quraylik</em>
-                </h2>
-                <p
-                    style="color:rgb(115,115,115);font-size:16px;font-weight:300;max-width:480px;margin:0 auto;line-height:1.7;">
-                    Har qanday g'oyangiz bo'lsa — kichik saytdan tortib yirik tizimgacha — men bilan bog'laning.</p>
-                <div class="contact-links">
-                    <a href="mailto:mirzaahmedovsaidkamol143@gmail.com" class="contact-link">
-                        <span class="iconify" data-icon="lucide:mail"></span>
-                        Gmail
-                    </a>
-                    <a href="tel:+998770170075" class="contact-link">
-                        <span class="iconify" data-icon="lucide:phone"></span>
-                        +998 77 017 00 75
-                    </a>
-                    <a href="https://t.me/saidkamol_web" class="contact-link">
+            <div class="contact-grid reveal">
+                <!-- Left Info -->
+                <div class="contact-info">
+                    <p class="section-label">Aloqa</p>
+                    <h2 class="section-title" style="margin-bottom:20px;">Yangi loyihangizni <br><em>birga quraylik</em>
+                    </h2>
+                    <p class="contact-sub">G'oyangiz bormi yoki jamoangizga Full-Stack dasturchi kerakmi? Menga yozing,
+                        24 soat ichida javob beraman.</p>
+
+                    <div class="contact-cards">
+                        <div class="c-card"
+                            onclick="copyText('mirzaahmedovsaidkamol143@gmail.com', 'Email nusxalandi!')">
+                            <div class="c-icon"><span class="iconify" data-icon="lucide:mail"></span></div>
+                            <div>
+                                <span>Email (nusxalash uchun bosing)</span>
+                                <h4>mirzaahmedovsaidkamol143@gmail.com</h4>
+                            </div>
+                        </div>
+
+                        <div class="c-card" onclick="copyText('+998770170075', 'Telefon raqam nusxalandi!')">
+                            <div class="c-icon"><span class="iconify" data-icon="lucide:phone"></span></div>
+                            <div>
+                                <span>Telefon (nusxalash uchun bosing)</span>
+                                <h4>+998 77 017 00 75</h4>
+                            </div>
+                        </div>
+
+                        <a href="https://t.me/saidkamol_web" target="_blank" rel="noopener noreferrer" class="c-card">
+                            <div class="c-icon"><span class="iconify" data-icon="lucide:send"></span></div>
+                            <div>
+                                <span>Telegram orqali tezkor aloqa</span>
+                                <h4>@saidkamol_web</h4>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="social-links" style="justify-content:flex-start;">
+                        <a href="https://github.com/saidkamol1203" class="social-link" target="_blank"
+                            rel="noopener noreferrer" aria-label="GitHub"><span class="iconify"
+                                data-icon="lucide:github"></span></a>
+                        <a href="https://www.linkedin.com/in/saidkamol" class="social-link" target="_blank"
+                            rel="noopener noreferrer" aria-label="LinkedIn"><span class="iconify"
+                                data-icon="lucide:linkedin"></span></a>
+                        <a href="https://www.instagram.com/sa1dkamol_me/" class="social-link" target="_blank"
+                            rel="noopener noreferrer" aria-label="Instagram"><span class="iconify"
+                                data-icon="lucide:instagram"></span></a>
+                    </div>
+                </div>
+
+                <!-- Right Form -->
+                <form class="contact-form" id="contactForm">
+                    <h3>Xabar yuborish</h3>
+                    <div class="form-group">
+                        <label for="senderName">Ismingiz</label>
+                        <input type="text" id="senderName" placeholder="Masalan: Jasur" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="senderContact">Telegram yoki Telefon</label>
+                        <input type="text" id="senderContact" placeholder="@username yoki +998..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="senderMsg">Loyiha haqida qisqacha</label>
+                        <textarea id="senderMsg" rows="4" placeholder="Qanday sayt yoki tizim yaratmoqchisiz?"
+                            required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">
+                        Xabarni yuborish
                         <span class="iconify" data-icon="lucide:send"></span>
-                        Telegram
-                    </a>
-                </div>
-                <div class="social-links">
-                    <a href="https://github.com/saidkamol1203" class="social-link"><span class="iconify"
-                            data-icon="lucide:github"></span></a>
-                    <a href="https://www.linkedin.com/in/saidkamol" class="social-link"><span class="iconify"
-                            data-icon="lucide:linkedin"></span></a>
-                    <a href="https://www.instagram.com/sa1dkamol_me/" class="social-link"><span class="iconify"
-                            data-icon="lucide:instagram"></span></a>
-                </div>
+                    </button>
+                </form>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
     <footer class="footer">
-        <p>© 2025 Saidkamol. Barcha huquqlar himoyalangan.</p>
-        <p style="display:flex;align-items:center;gap:6px;">
-            <span class="iconify" data-icon="lucide:code-2" style="color:var(--orange);"></span>
-            Bilib yaratildi
-        </p>
+        <p>© <span id="year">2026</span> Saidkamol Mirzaahmedov. Barcha huquqlar himoyalangan.</p>
+        <button class="back-to-top" id="backToTop" aria-label="Yuqoriga">
+            <span>Yuqoriga</span>
+            <span class="iconify" data-icon="lucide:arrow-up"></span>
+        </button>
     </footer>
 
     <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
         // ===== LOADER =====
         window.addEventListener('load', () => {
             setTimeout(() => {
                 document.getElementById('loader').classList.add('hidden');
-            }, 2000);
+            }, 600);
+        });
+
+        // ===== TOAST & COPY =====
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function copyText(text, message) {
+            navigator.clipboard.writeText(text).then(() => showToast(message));
+        }
+
+        // ===== TYPING EFFECT =====
+        const roles = [
+            "Full-Stack Web Developer",
+            "Python & Django Engineer",
+            "Backend Architecture Specialist",
+            "Frontend UI/UX Creator"
+        ];
+        let roleIndex = 0, charIndex = 0, isDeleting = false;
+        const typingEl = document.getElementById('typingText');
+
+        function typeLoop() {
+            const current = roles[roleIndex];
+            typingEl.textContent = isDeleting
+                ? current.substring(0, charIndex--)
+                : current.substring(0, charIndex++);
+
+            let speed = isDeleting ? 40 : 80;
+            if (!isDeleting && charIndex === current.length + 1) {
+                speed = 1800;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                speed = 400;
+            }
+            setTimeout(typeLoop, speed);
+        }
+        typeLoop();
+
+        // ===== SCROLL PROGRESS & NAVBAR =====
+        const navbar = document.getElementById('navbar');
+        const scrollProgress = document.getElementById('scrollProgress');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+            const winScroll = document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            scrollProgress.style.width = ((winScroll / height) * 100) + "%";
+        });
+
+        // ===== PROJECT FILTER =====
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.featured-project');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.dataset.filter;
+
+                projectCards.forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.style.display = 'block';
+                        setTimeout(() => card.classList.add('active'), 50);
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // ===== CONTACT FORM TO VERCEL SERVERLESS FUNCTION =====
+        document.getElementById('contactForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+
+            const name = document.getElementById('senderName').value.trim();
+            const contact = document.getElementById('senderContact').value.trim();
+            const message = document.getElementById('senderMsg').value.trim();
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = 'Yuborilmoqda...';
+
+            try {
+                const response = await fetch('/api/contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, contact, message })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.ok) {
+                    showToast("Xabaringiz xavfsiz yuborildi!");
+                    this.reset();
+                } else {
+                    throw new Error(data.error || "Xatolik yuz berdi");
+                }
+            } catch (error) {
+                showToast("Xatolik! Qaytadan urinib ko'ring.");
+                console.error(error);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+            }
+        });
+
+        // ===== BACK TO TOP =====
+        document.getElementById('backToTop').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         });
 
         // ===== CURSOR GLOW =====
@@ -426,7 +687,6 @@
             requestAnimationFrame(animateGlow);
         }
         animateGlow();
-        // Hide on mobile
         if ('ontouchstart' in window) glow.style.display = 'none';
 
         // ===== HERO STARS =====
@@ -443,12 +703,6 @@
             star.style.height = star.style.width;
             starsContainer.appendChild(star);
         }
-
-        // ===== NAVBAR SCROLL =====
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            navbar.classList.toggle('scrolled', window.scrollY > 60);
-        });
 
         // ===== MOBILE MENU =====
         const mobileToggle = document.getElementById('mobileToggle');
@@ -470,15 +724,12 @@
         mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { if (menuOpen) toggleMenu(); }));
 
         // ===== REVEAL ON SCROLL =====
-        const revealElements = document.querySelectorAll('.reveal');
         const revealObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                }
+                if (entry.isIntersecting) entry.target.classList.add('active');
             });
-        }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
-        revealElements.forEach(el => revealObserver.observe(el));
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
         // ===== COUNTER ANIMATION =====
         const counters = document.querySelectorAll('.counter');
@@ -489,12 +740,10 @@
                     countersStarted = true;
                     counters.forEach(counter => {
                         const target = +counter.dataset.target;
-                        const duration = 2000;
+                        const duration = 1800;
                         const start = performance.now();
                         function updateCounter(now) {
-                            const elapsed = now - start;
-                            const progress = Math.min(elapsed / duration, 1);
-                            // Ease out cubic
+                            const progress = Math.min((now - start) / duration, 1);
                             const eased = 1 - Math.pow(1 - progress, 3);
                             counter.textContent = Math.floor(eased * target);
                             if (progress < 1) requestAnimationFrame(updateCounter);
@@ -511,10 +760,8 @@
         document.querySelectorAll('.skill-card').forEach(card => {
             card.addEventListener('mousemove', e => {
                 const rect = card.getBoundingClientRect();
-                const x = ((e.clientX - rect.left) / rect.width * 100).toFixed(1);
-                const y = ((e.clientY - rect.top) / rect.height * 100).toFixed(1);
-                card.style.setProperty('--mx', x + '%');
-                card.style.setProperty('--my', y + '%');
+                card.style.setProperty('--mx', ((e.clientX - rect.left) / rect.width * 100).toFixed(1) + '%');
+                card.style.setProperty('--my', ((e.clientY - rect.top) / rect.height * 100).toFixed(1) + '%');
             });
         });
 
@@ -522,33 +769,13 @@
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
+                const id = this.getAttribute('href');
+                if (id === '#') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+                const target = document.querySelector(id);
                 if (target) {
-                    const offset = 80;
-                    const top = target.getBoundingClientRect().top + window.scrollY - offset;
-                    window.scrollTo({ top, behavior: 'smooth' });
+                    window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' });
                 }
             });
-        });
-
-        // ===== NUSXA OLISHNI BLOKLASH =====
-        document.addEventListener('contextmenu', e => e.preventDefault());
-        document.addEventListener('selectstart', e => {
-            if (!e.target.closest('input, textarea, [contenteditable]')) e.preventDefault();
-        });
-        document.addEventListener('copy', e => {
-            if (!e.target.closest('input, textarea, [contenteditable]')) e.preventDefault();
-        });
-        document.addEventListener('cut', e => {
-            if (!e.target.closest('input, textarea, [contenteditable]')) e.preventDefault();
-        });
-        document.addEventListener('keydown', e => {
-            if (e.target.closest('input, textarea, [contenteditable]')) return;
-            if ((e.ctrlKey && ['a', 'c', 'u', 's', 'p'].includes(e.key.toLowerCase())) ||
-                (e.ctrlKey && e.shiftKey && ['i', 'j', 'c'].includes(e.key.toLowerCase())) ||
-                e.key === 'F12') {
-                e.preventDefault();
-            }
         });
     </script>
 </body>
