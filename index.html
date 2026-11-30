@@ -631,7 +631,10 @@
             });
         });
 
-        // ===== CONTACT FORM TO VERCEL SERVERLESS FUNCTION =====
+        // ===== CONTACT FORM DIRECT TO TELEGRAM BOT =====
+        const TELEGRAM_BOT_TOKEN = "BU_YERGA_BOT_TOKEN_YOZING";
+        const TELEGRAM_CHAT_ID = "BU_YERGA_CHAT_ID_YOZING";
+
         document.getElementById('contactForm').addEventListener('submit', async function (e) {
             e.preventDefault();
 
@@ -642,27 +645,48 @@
             const contact = document.getElementById('senderContact').value.trim();
             const message = document.getElementById('senderMsg').value.trim();
 
+            if (!TELEGRAM_BOT_TOKEN || TELEGRAM_BOT_TOKEN.includes("BU_YERGA") || !TELEGRAM_CHAT_ID || TELEGRAM_CHAT_ID.includes("BU_YERGA")) {
+                showToast("Avval BOT_TOKEN va CHAT_ID ni kiriting!");
+                return;
+            }
+
+            const escapeHtml = (str = "") =>
+                String(str)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;");
+
+            const text =
+                `🚀 <b>Portfoliodan yangi xabar!</b>\n\n` +
+                `👤 <b>Ism:</b> ${escapeHtml(name)}\n` +
+                `📞 <b>Aloqa:</b> ${escapeHtml(contact)}\n` +
+                `💬 <b>Xabar:</b>\n${escapeHtml(message)}`;
+
             submitBtn.disabled = true;
             submitBtn.innerHTML = 'Yuborilmoqda...';
 
             try {
-                const response = await fetch('/api/contact', {
+                const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ name, contact, message })
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CHAT_ID,
+                        text: text,
+                        parse_mode: 'HTML'
+                    })
                 });
 
                 const data = await response.json();
 
                 if (response.ok && data.ok) {
-                    showToast("Xabaringiz xavfsiz yuborildi!");
+                    showToast("Xabaringiz Telegramga yuborildi!");
                     this.reset();
                 } else {
-                    throw new Error(data.error || "Xatolik yuz berdi");
+                    throw new Error(data.description || "Telegram API xatoligi");
                 }
             } catch (error) {
-                showToast("Xatolik! Qaytadan urinib ko'ring.");
-                console.error(error);
+                showToast("Xatolik! Token, Chat ID yoki internetni tekshiring.");
+                console.error("Telegram Error:", error);
             } finally {
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = originalText;
