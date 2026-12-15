@@ -31,6 +31,52 @@ body {
     color: #fff;
 }
 
+.snowfall {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    pointer-events: none;
+    opacity: 0.8;
+}
+.snowfall-toggle {
+    position: fixed;
+    bottom: 22px;
+    left: 22px;
+    z-index: 9998;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    background: #355a79;
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+}
+.snowfall-toggle span {
+    font-family: "Segoe UI Symbol", sans-serif;
+    font-size: 27px;
+    line-height: 1;
+}
+.snowfall-toggle:hover {
+    transform: translateY(-2px);
+    background: #426d90;
+}
+.snowfall-toggle:focus-visible {
+    outline: 3px solid rgba(255, 255, 255, 0.8);
+    outline-offset: 3px;
+}
+.snowfall-toggle.is-off {
+    opacity: 0.62;
+    background: #333b43;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .snowfall { display: none; }
+}
+
 html {
     scrollbar-width: none;
 }
@@ -188,6 +234,37 @@ html::-webkit-scrollbar {
 .nav-cta:hover {
     background: var(--orange-dark) !important;
     box-shadow: 0 8px 24px rgba(249, 115, 22, 0.3);
+}
+.language-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.035);
+}
+.language-switcher button {
+    min-width: 32px;
+    padding: 6px 7px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+.language-switcher button:hover { color: #fff; }
+.language-switcher button[aria-pressed="true"] {
+    background: var(--orange);
+    color: #fff;
+}
+.mobile-language-switcher {
+    align-self: flex-start;
+    margin-bottom: 12px;
 }
 
 .mobile-toggle {
