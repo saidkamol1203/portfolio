@@ -41,11 +41,46 @@
 
 <body class="bg-grid">
 
+    <canvas class="ambient-canvas" id="ambientCanvas" aria-hidden="true"></canvas>
     <canvas class="snowfall" id="snowfall" aria-hidden="true"></canvas>
-    <button class="snowfall-toggle" id="snowfallToggle" type="button" aria-label="Qor effektini o‘chirish"
-        title="Qor effektini o‘chirish" aria-pressed="true">
-        <span aria-hidden="true">❄</span>
+    <button class="ambient-toggle" id="ambientToggle" type="button" aria-label="Effektlarni boshqaring"
+        title="Effektlarni boshqaring" aria-expanded="false">
+        <span aria-hidden="true">✧</span>
     </button>
+    <div class="ambient-panel" id="ambientPanel" role="group" aria-label="Vizual effektlar" hidden>
+        <p>Effektlarni boshqaring</p>
+        <div class="ambient-options">
+            <button type="button" class="ambient-option" id="snowfallToggle" aria-label="Mavsumiy effektni o‘chirish"
+                aria-pressed="true">
+                <span class="ambient-option-label">Mavsumiy effekt</span>
+                <span class="ambient-option-icon" id="seasonalIcon" aria-hidden="true">❄</span>
+                <span class="ambient-switch" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="ambient-option" id="meteorToggle" aria-label="Meteor yomg‘iri"
+                aria-pressed="true">
+                <span class="ambient-option-label">Meteor yomg‘iri</span>
+                <span class="ambient-option-icon" aria-hidden="true">☄</span>
+                <span class="ambient-switch" aria-hidden="true"></span>
+            </button>
+        </div>
+    </div>
+    <aside class="mini-game-widget" id="miniGameWidget" aria-label="Dasturlash mini-o‘yini">
+        <button class="mini-game-launcher" id="miniGameLauncher" type="button" aria-label="Mini o‘yinni ochish">
+            <span aria-hidden="true">&lt;/&gt;</span>
+            <span class="mini-game-launcher-label" id="miniGameLauncherLabel">Mini o‘yin</span>
+        </button>
+        <section class="mini-game-card" id="miniGameCard" aria-labelledby="miniGameTitle" hidden>
+            <header class="mini-game-header">
+                <div>
+                    <span class="mini-game-kicker" id="miniGameKicker">KOD TANAFFUSI</span>
+                    <h2 id="miniGameTitle">Mini o‘yin</h2>
+                </div>
+                <button class="mini-game-close" id="miniGameClose" type="button"
+                    aria-label="Mini o‘yinni yig‘ish">−</button>
+            </header>
+            <div class="mini-game-content" id="miniGameContent"></div>
+        </section>
+    </aside>
 
     <!-- Scroll Progress Bar -->
     <div class="scroll-progress" id="scrollProgress"></div>
@@ -71,7 +106,8 @@
     <div class="mobile-menu-overlay" id="mobileOverlay"></div>
     <div class="mobile-menu" id="mobileMenu">
         <div class="language-switcher mobile-language-switcher" role="group" aria-label="Tilni tanlang">
-            <button type="button" data-language="uz-2026" aria-label="O‘zbek 2026 alifbosida" aria-pressed="true">Özb</button>
+            <button type="button" data-language="uz-2026" aria-label="O‘zbek 2026 alifbosida"
+                aria-pressed="true">Özb</button>
             <button type="button" data-language="ru" aria-label="Русский язык" aria-pressed="false">Ру</button>
             <button type="button" data-language="en" aria-label="English" aria-pressed="false">En</button>
         </div>
@@ -91,7 +127,8 @@
             <li><a href="#skills">Ko'nikmalar</a></li>
             <li><a href="#projects">Loyihalar</a></li>
             <li class="language-switcher" role="group" aria-label="Tilni tanlang">
-                <button type="button" data-language="uz-2026" aria-label="O‘zbek 2026 alifbosida" aria-pressed="true">Özb</button>
+                <button type="button" data-language="uz-2026" aria-label="O‘zbek 2026 alifbosida"
+                    aria-pressed="true">Özb</button>
                 <button type="button" data-language="ru" aria-label="Русский язык" aria-pressed="false">Ру</button>
                 <button type="button" data-language="en" aria-label="English" aria-pressed="false">En</button>
             </li>
@@ -689,8 +726,14 @@
             "Xabarni yuborish": ["Xabarni yuborish", "Хабарни юбориш", "Отправить сообщение", "Send message"],
             "Barcha huquqlar himoyalangan.": ["Barcha huquqlar himoyalangan.", "Барча ҳуқуқлар ҳимояланган.", "Все права защищены.", "All rights reserved."],
             "Yuqoriga": ["Yuqoriga", "Юқорига", "Наверх", "Back to top"],
-            "Qor effektini o‘chirish": ["Qor effektini o‘chirish", "Қор эффектини ўчириш", "Выключить снег", "Turn snow off"],
-            "Qor effektini yoqish": ["Qor effektini yoqish", "Қор эффектини ёқиш", "Включить снег", "Turn snow on"],
+            "Mavsumiy effekt bu faslda mavjud emas": ["Mavsumiy effekt bu faslda mavjud emas", "Мавсумий эффект бу фаслда мавжуд эмас", "В этом сезоне эффект не используется", "No seasonal effect is active now"],
+            "Mavsumiy effektni o‘chirish": ["Mavsumiy effektni o‘chirish", "Мавсумий эффектни ўчириш", "Выключить сезонный эффект", "Turn seasonal effect off"],
+            "Mavsumiy effektni yoqish": ["Mavsumiy effektni yoqish", "Мавсумий эффектни ёқиш", "Включить сезонный эффект", "Turn seasonal effect on"],
+            "Mavsumiy effekt": ["Mavsumiy effekt", "Мавсумий эффект", "Сезонный эффект", "Seasonal effect"],
+            "Qo‘shimcha effektlar": ["Qo‘shimcha effektlar", "Қўшимча эффектлар", "Дополнительные эффекты", "Extra effects"],
+            "Vizual effektlar": ["Vizual effektlar", "Визуал эффектлар", "Визуальные эффекты", "Visual effects"],
+            "Effektlarni boshqaring": ["Effektlarni boshqaring", "Эффектларни бошқаринг", "Управление эффектами", "Effect controls"],
+            "Meteor yomg‘iri": ["Meteor yomg‘iri", "Метеор ёмғири", "Метеорный дождь", "Meteor shower"],
             "O‘zbek lotin tilida": ["O‘zbek lotin tilida", "Ўзбек лотин тилида", "Узбекская латиница", "Uzbek Latin"],
             "O‘zbek 2026 alifbosida": ["O‘zbek 2026 alifbosida", "Ўзбек 2026 алифбосида", "Узбекский алфавит 2026 года", "Uzbek (2026 alphabet)"],
             "Ўзбек кирилл тилида": ["O‘zbek kirill tilida", "Ўзбек кирилл тилида", "Узбекская кириллица", "Uzbek Cyrillic"],
@@ -812,13 +855,15 @@
             button.addEventListener('click', () => changeLanguage(button.dataset.language));
         });
 
-        // ===== SOFT SNOWFALL =====
+        // ===== SEASONAL EFFECTS =====
         const snowCanvas = document.getElementById('snowfall');
         const snowContext = snowCanvas.getContext('2d');
         const snowToggle = document.getElementById('snowfallToggle');
+        const seasonalIcon = document.getElementById('seasonalIcon');
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
         let snowflakes = [];
         let snowFrame;
+        let seasonRefreshTimer;
         let snowWidth = 0;
         let snowHeight = 0;
         let snowfallEnabled = true;
@@ -829,12 +874,32 @@
             // Keep snowfall enabled if browser storage is unavailable.
         }
 
+        function getSeason(date) {
+            if (!date) {
+                const previewSeason = new URLSearchParams(window.location.search).get('season-preview');
+                if (['winter', 'spring'].includes(previewSeason)) return previewSeason;
+                if (['summer', 'autumn', 'off'].includes(previewSeason)) return 'off';
+                date = new Date();
+            }
+
+            const month = date.getMonth();
+            if (month === 11 || month <= 1) return 'winter';
+            if (month >= 2 && month <= 4) return 'spring';
+            return 'off';
+        }
+
         function updateSnowfallToggle() {
-            const label = snowfallEnabled ? 'Qor effektini o‘chirish' : 'Qor effektini yoqish';
+            const season = getSeason();
+            const label = season === 'off'
+                ? 'Mavsumiy effekt bu faslda mavjud emas'
+                : snowfallEnabled ? 'Mavsumiy effektni o‘chirish' : 'Mavsumiy effektni yoqish';
+            const icons = { winter: '❄', spring: '✿', off: '○' };
+            seasonalIcon.textContent = icons[season];
+            snowToggle.dataset.season = season;
             snowToggle.setAttribute('aria-label', translateText(label));
             snowToggle.setAttribute('title', translateText(label));
             snowToggle.setAttribute('aria-pressed', String(snowfallEnabled));
-            snowToggle.classList.toggle('is-off', !snowfallEnabled);
+            snowToggle.classList.toggle('is-off', !snowfallEnabled || season === 'off');
         }
 
         function resizeSnowfall() {
@@ -847,18 +912,35 @@
             snowCanvas.style.height = snowHeight + 'px';
             snowContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 
-            const flakeCount = snowWidth < 700 ? 42 : 74;
-            snowflakes = Array.from({ length: flakeCount }, () => {
-                const isSnowflake = Math.random() < 0.2;
+            const season = getSeason();
+            const particleCounts = {
+                winter: snowWidth < 700 ? 42 : 74,
+                spring: snowWidth < 700 ? 30 : 48
+            };
+            const particleCount = particleCounts[season] || 0;
+            snowflakes = Array.from({ length: particleCount }, () => {
+                const roll = Math.random();
+                const type = season === 'winter'
+                    ? (roll < 0.2 ? 'snowflake' : 'snow')
+                    : (roll < 0.78 ? 'petal' : 'pollen');
+                const size = type === 'snowflake'
+                    ? 18 + Math.random() * 27
+                    : type === 'petal'
+                        ? 5 + Math.random() * 5
+                        : type === 'snow'
+                            ? 0.8 + Math.random() * 2.2
+                            : 1 + Math.random() * 2;
                 return {
-                x: Math.random() * snowWidth,
-                y: Math.random() * snowHeight,
-                isSnowflake,
-                size: isSnowflake ? 18 + Math.random() * 27 : 0.8 + Math.random() * 2.2,
-                speed: isSnowflake ? 0.3 + Math.random() * 0.65 : 0.45 + Math.random() * 1.1,
-                drift: (Math.random() - 0.5) * (isSnowflake ? 0.75 : 0.55),
-                opacity: 0.34 + Math.random() * 0.58,
-                phase: Math.random() * Math.PI * 2
+                    x: Math.random() * snowWidth,
+                    y: Math.random() * snowHeight,
+                    type,
+                    size,
+                    speed: type === 'snowflake' ? 0.3 + Math.random() * 0.65 : 0.45 + Math.random() * 1.1,
+                    drift: (Math.random() - 0.5) * (type === 'petal' ? 0.9 : 0.55),
+                    opacity: 0.34 + Math.random() * 0.58,
+                    phase: Math.random() * Math.PI * 2,
+                    rotation: Math.random() * Math.PI * 2,
+                    rotationSpeed: (Math.random() - 0.5) * 0.035
                 };
             });
         }
@@ -869,6 +951,7 @@
                 flake.phase += 0.012;
                 flake.x += flake.drift + Math.sin(flake.phase) * 0.25;
                 flake.y += flake.speed;
+                flake.rotation += flake.rotationSpeed;
 
                 if (flake.y > snowHeight + flake.size) {
                     flake.y = -flake.size;
@@ -879,15 +962,39 @@
 
                 snowContext.save();
                 snowContext.globalAlpha = flake.opacity;
-                snowContext.shadowColor = 'rgba(224, 242, 255, 0.9)';
-                snowContext.shadowBlur = flake.isSnowflake ? 9 : 5;
-                snowContext.fillStyle = '#fff';
-                if (flake.isSnowflake) {
+                snowContext.shadowBlur = flake.type === 'snowflake' ? 9 : 5;
+
+                if (flake.type === 'snowflake') {
+                    snowContext.shadowColor = 'rgba(224, 242, 255, 0.9)';
+                    snowContext.fillStyle = '#fff';
                     snowContext.font = `${flake.size}px "Segoe UI Symbol", sans-serif`;
                     snowContext.textAlign = 'center';
                     snowContext.textBaseline = 'middle';
                     snowContext.fillText('❄', flake.x, flake.y);
+                } else if (flake.type === 'snow') {
+                    snowContext.shadowColor = 'rgba(224, 242, 255, 0.9)';
+                    snowContext.fillStyle = '#fff';
+                    snowContext.beginPath();
+                    snowContext.arc(flake.x, flake.y, flake.size, 0, Math.PI * 2);
+                    snowContext.fill();
+                } else if (flake.type === 'petal') {
+                    snowContext.translate(flake.x, flake.y);
+                    snowContext.rotate(flake.rotation);
+                    snowContext.shadowColor = 'rgba(255, 177, 205, 0.85)';
+                    snowContext.fillStyle = `hsl(${330 + Math.sin(flake.phase) * 16}, 88%, 78%)`;
+                    for (let petal = 0; petal < 5; petal++) {
+                        snowContext.beginPath();
+                        snowContext.ellipse(0, -flake.size * 0.48, flake.size * 0.26, flake.size * 0.52, 0, 0, Math.PI * 2);
+                        snowContext.fill();
+                        snowContext.rotate((Math.PI * 2) / 5);
+                    }
+                    snowContext.beginPath();
+                    snowContext.fillStyle = '#ffe39b';
+                    snowContext.arc(0, 0, flake.size * 0.18, 0, Math.PI * 2);
+                    snowContext.fill();
                 } else {
+                    snowContext.shadowColor = 'rgba(255, 226, 177, 0.8)';
+                    snowContext.fillStyle = '#fff0d4';
                     snowContext.beginPath();
                     snowContext.arc(flake.x, flake.y, flake.size, 0, Math.PI * 2);
                     snowContext.fill();
@@ -899,7 +1006,8 @@
 
         function startSnowfall() {
             cancelAnimationFrame(snowFrame);
-            if (!snowfallEnabled || reducedMotion.matches || document.hidden) {
+            updateSnowfallToggle();
+            if (!snowfallEnabled || getSeason() === 'off' || reducedMotion.matches || document.hidden) {
                 snowContext.clearRect(0, 0, snowWidth, snowHeight);
                 return;
             }
@@ -907,8 +1015,25 @@
             animateSnowfall();
         }
 
+        function scheduleSeasonRefresh() {
+            clearTimeout(seasonRefreshTimer);
+            const now = new Date();
+            const nextDay = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+            seasonRefreshTimer = setTimeout(() => {
+                startSnowfall();
+                scheduleSeasonRefresh();
+            }, nextDay.getTime() - now.getTime() + 1000);
+        }
+
         window.addEventListener('resize', resizeSnowfall);
-        document.addEventListener('visibilitychange', startSnowfall);
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                startSnowfall();
+                return;
+            }
+            startSnowfall();
+            scheduleSeasonRefresh();
+        });
         reducedMotion.addEventListener('change', startSnowfall);
         snowToggle.addEventListener('click', () => {
             snowfallEnabled = !snowfallEnabled;
@@ -920,8 +1045,159 @@
             updateSnowfallToggle();
             startSnowfall();
         });
-        updateSnowfallToggle();
         startSnowfall();
+        scheduleSeasonRefresh();
+
+        // ===== OPTIONAL AMBIENT EFFECTS =====
+        const ambientCanvas = document.getElementById('ambientCanvas');
+        const ambientContext = ambientCanvas.getContext('2d');
+        const ambientToggle = document.getElementById('ambientToggle');
+        const ambientPanel = document.getElementById('ambientPanel');
+        const meteorToggle = document.getElementById('meteorToggle');
+        const ambientEffectNames = ['off', 'meteor'];
+        let currentAmbientEffect = 'meteor';
+        let ambientParticles = [];
+        let ambientFrame;
+        let ambientWidth = 0;
+        let ambientHeight = 0;
+
+        try {
+            const savedEffect = localStorage.getItem('portfolio-ambient-effect');
+            if (ambientEffectNames.includes(savedEffect)) currentAmbientEffect = savedEffect;
+        } catch (error) {
+            // Ambient effects remain available for the current page if storage is blocked.
+        }
+
+        function resizeAmbientCanvas() {
+            const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+            ambientWidth = window.innerWidth;
+            ambientHeight = window.innerHeight;
+            ambientCanvas.width = ambientWidth * pixelRatio;
+            ambientCanvas.height = ambientHeight * pixelRatio;
+            ambientCanvas.style.width = ambientWidth + 'px';
+            ambientCanvas.style.height = ambientHeight + 'px';
+            ambientContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+            if (currentAmbientEffect === 'meteor') {
+                ambientParticles = Array.from({ length: 6 }, () => ({
+                    x: Math.random() * ambientWidth,
+                    y: Math.random() * ambientHeight * 0.5,
+                    length: 95 + Math.random() * 105,
+                    speed: 6 + Math.random() * 5,
+                    wait: Math.random() * 45,
+                    opacity: 0.55 + Math.random() * 0.4
+                }));
+            } else {
+                ambientParticles = [];
+            }
+        }
+
+        function animateAmbientEffect() {
+            ambientContext.clearRect(0, 0, ambientWidth, ambientHeight);
+
+            if (currentAmbientEffect === 'meteor') {
+                ambientParticles.forEach(meteor => {
+                    if (meteor.wait > 0) {
+                        meteor.wait -= 1;
+                        return;
+                    }
+                    meteor.x += meteor.speed;
+                    meteor.y += meteor.speed * 0.48;
+                    const trail = ambientContext.createLinearGradient(
+                        meteor.x - meteor.length,
+                        meteor.y - meteor.length * 0.48,
+                        meteor.x,
+                        meteor.y
+                    );
+                    trail.addColorStop(0, 'rgba(255,255,255,0)');
+                    trail.addColorStop(1, `rgba(255,255,255,${meteor.opacity})`);
+                    ambientContext.strokeStyle = trail;
+                    ambientContext.lineWidth = 2;
+                    ambientContext.beginPath();
+                    ambientContext.moveTo(meteor.x - meteor.length, meteor.y - meteor.length * 0.48);
+                    ambientContext.lineTo(meteor.x, meteor.y);
+                    ambientContext.stroke();
+                    ambientContext.fillStyle = '#fff';
+                    ambientContext.shadowColor = 'rgba(255, 255, 255, 0.9)';
+                    ambientContext.shadowBlur = 7;
+                    ambientContext.beginPath();
+                    ambientContext.arc(meteor.x, meteor.y, 1.7, 0, Math.PI * 2);
+                    ambientContext.fill();
+
+                    if (meteor.x > ambientWidth + meteor.length || meteor.y > ambientHeight * 0.8) {
+                        meteor.x = -meteor.length - Math.random() * ambientWidth * 0.3;
+                        meteor.y = Math.random() * ambientHeight * 0.3;
+                        meteor.wait = 90 + Math.random() * 180;
+                    }
+                });
+            }
+
+            if (!document.hidden && !reducedMotion.matches && currentAmbientEffect === 'meteor') {
+                ambientFrame = requestAnimationFrame(animateAmbientEffect);
+            }
+        }
+
+        function setAmbientEffect(effect) {
+            if (!ambientEffectNames.includes(effect)) return;
+            currentAmbientEffect = effect;
+            ambientCanvas.style.display = effect === 'meteor' && !reducedMotion.matches ? 'block' : 'none';
+            meteorToggle.setAttribute('aria-pressed', String(effect === 'meteor'));
+            meteorToggle.classList.toggle('is-off', effect !== 'meteor');
+
+            cancelAnimationFrame(ambientFrame);
+            ambientContext.clearRect(0, 0, ambientWidth, ambientHeight);
+            if (effect === 'meteor') {
+                resizeAmbientCanvas();
+                if (!reducedMotion.matches && !document.hidden) animateAmbientEffect();
+            } else {
+                ambientParticles = [];
+            }
+
+            try {
+                localStorage.setItem('portfolio-ambient-effect', effect);
+            } catch (error) {
+                // The selected effect still works for the current page if storage is blocked.
+            }
+        }
+
+        ambientToggle.addEventListener('click', () => {
+            ambientPanel.hidden = !ambientPanel.hidden;
+            ambientToggle.setAttribute('aria-expanded', String(!ambientPanel.hidden));
+            if (!ambientPanel.hidden) document.dispatchEvent(new CustomEvent('portfolio-effects-open'));
+        });
+        meteorToggle.addEventListener('click', () => {
+            setAmbientEffect(currentAmbientEffect === 'meteor' ? 'off' : 'meteor');
+        });
+        document.addEventListener('click', event => {
+            if (!ambientPanel.hidden && !ambientPanel.contains(event.target) && !ambientToggle.contains(event.target)) {
+                ambientPanel.hidden = true;
+                ambientToggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+        window.addEventListener('resize', () => {
+            if (currentAmbientEffect === 'meteor') {
+                cancelAnimationFrame(ambientFrame);
+                resizeAmbientCanvas();
+                if (!reducedMotion.matches && !document.hidden) animateAmbientEffect();
+            }
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                cancelAnimationFrame(ambientFrame);
+            } else if (currentAmbientEffect === 'meteor' && !reducedMotion.matches) {
+                resizeAmbientCanvas();
+                animateAmbientEffect();
+            }
+        });
+        reducedMotion.addEventListener('change', () => {
+            ambientCanvas.style.display = currentAmbientEffect === 'meteor' && !reducedMotion.matches ? 'block' : 'none';
+            cancelAnimationFrame(ambientFrame);
+            if (currentAmbientEffect === 'meteor' && !reducedMotion.matches) {
+                resizeAmbientCanvas();
+                animateAmbientEffect();
+            }
+        });
+        setAmbientEffect(currentAmbientEffect);
 
         // ===== LOADER =====
         window.addEventListener('load', () => {
@@ -986,6 +1262,7 @@
             isDeleting = false;
             typingEl.textContent = '';
             typeLoop();
+            document.dispatchEvent(new CustomEvent('portfolio-language-change', { detail: { language } }));
         }
 
         changeLanguage(currentLanguage);
@@ -1197,6 +1474,510 @@
                 }
             });
         });
+
+        // ===== RANDOM FLOATING PROGRAMMING MINI-GAME =====
+        const miniGameCard = document.getElementById('miniGameCard');
+        const miniGameLauncher = document.getElementById('miniGameLauncher');
+        const miniGameClose = document.getElementById('miniGameClose');
+        const miniGameTitle = document.getElementById('miniGameTitle');
+        const miniGameKicker = document.getElementById('miniGameKicker');
+        const miniGameLauncherLabel = document.getElementById('miniGameLauncherLabel');
+        const miniGameContent = document.getElementById('miniGameContent');
+        const miniGameWidget = document.getElementById('miniGameWidget');
+        const miniGameIds = ['bug', 'quiz', 'memory'];
+        const miniGameNames = {
+            bug: { uz: 'Xatoni tut', ru: 'Поймай баг', en: 'Catch the bug' },
+            quiz: { uz: 'Kod natijasini top', ru: 'Угадай результат', en: 'Guess the output' },
+            memory: { uz: 'Kod xotirasi', ru: 'Память кода', en: 'Code memory' }
+        };
+        const miniGameCopy = {
+            kicker: { uz: 'KOD TANAFFUSI', ru: 'ПАУЗА ДЛЯ КОДА', en: 'CODE BREAK' },
+            open: { uz: 'Mini o‘yinni ochish', ru: 'Открыть мини-игру', en: 'Open mini game' },
+            close: { uz: 'Mini o‘yinni yig‘ish', ru: 'Свернуть мини-игру', en: 'Minimize mini game' },
+            introBug: { uz: '10 soniyada eng köp xatoni tuting!', ru: 'Поймай как можно больше багов за 10 секунд!', en: 'Catch as many bugs as you can in 10 seconds!' },
+            introQuiz: { uz: 'Kod ekranga nima çiqaradi?', ru: 'Что выведет этот код?', en: 'What will this code print?' },
+            introMemory: { uz: 'Bir xil kod belgilarini toping.', ru: 'Найди пары одинаковых символов.', en: 'Find the matching code-symbol pairs.' },
+            start: { uz: 'Boshlash', ru: 'Начать', en: 'Start' },
+            score: { uz: 'Hisob', ru: 'Счёт', en: 'Score' },
+            time: { uz: 'Vaqt', ru: 'Время', en: 'Time' },
+            caught: { uz: 'Xatolar tutildi', ru: 'Багов поймано', en: 'Bugs caught' },
+            playAgain: { uz: 'Yana oynash', ru: 'Играть снова', en: 'Play again' },
+            choose: { uz: 'Javobni tanlang:', ru: 'Выбери ответ:', en: 'Choose an answer:' },
+            correct: { uz: 'Töğri javob!', ru: 'Верно!', en: 'Correct!' },
+            incorrect: { uz: 'Bu safar emas —', ru: 'Не совсем —', en: 'Not quite —' },
+            next: { uz: 'Keyingi savol', ru: 'Следующий вопрос', en: 'Next question' },
+            moves: { uz: 'Urinishlar', ru: 'Ходы', en: 'Moves' },
+            pairs: { uz: 'Juftliklar', ru: 'Пары', en: 'Pairs' },
+            memoryWin: { uz: 'Ajoyib! Barcha juftliklar topildi.', ru: 'Отлично! Все пары найдены.', en: 'Great! You found every pair.' }
+        };
+        const miniGameLanguage = () => currentLanguage === 'ru' ? 'ru' : currentLanguage === 'en' ? 'en' : 'uz';
+        const miniGameText = key => {
+            const value = miniGameCopy[key]?.[miniGameLanguage()] || key;
+            return miniGameLanguage() === 'uz' ? toModernUzbek(value) : value;
+        };
+        let activeMiniGame = 'bug';
+        let miniGameTimer = null;
+        let miniGameFlipTimer = null;
+        let miniGameState = {};
+
+        function pickMiniGame() {
+            let previous = '';
+            try {
+                previous = localStorage.getItem('portfolio-last-mini-game') || '';
+            } catch (error) {
+                // A fresh random game still works when storage is unavailable.
+            }
+            const choices = miniGameIds.filter(id => id !== previous);
+            const selected = choices[Math.floor(Math.random() * choices.length)];
+            try {
+                localStorage.setItem('portfolio-last-mini-game', selected);
+            } catch (error) {
+                // The selected game remains available for this visit.
+            }
+            return selected;
+        }
+
+        function shuffle(items) {
+            const shuffled = [...items];
+            for (let index = shuffled.length - 1; index > 0; index--) {
+                const swapIndex = Math.floor(Math.random() * (index + 1));
+                [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+            }
+            return shuffled;
+        }
+
+        const quizQuestions = [
+            { code: 'console.log(2 + 3)', answers: ['5', '23', '6'], correct: 0 },
+            { code: 'let x = 4;\nx *= 2;\nconsole.log(x)', answers: ['6', '8', '42'], correct: 1 },
+            { code: 'console.log("JS".length)', answers: ['1', '2', 'JS'], correct: 1 },
+            { code: 'console.log(Boolean(0))', answers: ['true', 'false', '0'], correct: 1 }
+        ];
+
+        function renderBugGame() {
+            const state = miniGameState;
+            miniGameContent.innerHTML = `<p class="mini-game-intro">${miniGameText('introBug')}</p>
+                ${state.started ? `<div class="mini-bug-zone"><button class="mini-bug-target" type="button" data-game-action="bug-hit" aria-label="${miniGameText('caught')}">🐛</button></div>
+                    <p class="mini-game-status">${miniGameText('score')}: <strong>${state.score}</strong> · ${miniGameText('time')}: <strong>${state.seconds}s</strong></p>`
+                    : `<button class="mini-game-action" type="button" data-game-action="bug-start">${state.finished ? miniGameText('playAgain') : miniGameText('start')}</button>
+                    ${state.finished ? `<p class="mini-game-status">${miniGameText('caught')}: <strong>${state.score}</strong></p>` : ''}`}`;
+            if (state.started) moveBugTarget();
+        }
+
+        function moveBugTarget() {
+            const target = miniGameContent.querySelector('.mini-bug-target');
+            if (!target) return;
+            target.style.left = `${Math.random() * 82 + 4}%`;
+            target.style.top = `${Math.random() * 48 + 8}px`;
+        }
+
+        function startBugGame() {
+            clearInterval(miniGameTimer);
+            miniGameState = { started: true, finished: false, score: 0, seconds: 10 };
+            renderBugGame();
+            miniGameTimer = setInterval(() => {
+                miniGameState.seconds -= 1;
+                if (miniGameState.seconds <= 0) {
+                    clearInterval(miniGameTimer);
+                    miniGameState.started = false;
+                    miniGameState.finished = true;
+                }
+                renderBugGame();
+            }, 1000);
+        }
+
+        function renderQuizGame() {
+            const question = miniGameState.question;
+            miniGameContent.innerHTML = `<p class="mini-game-intro">${miniGameText('introQuiz')}</p>
+                <pre class="mini-game-code"></pre><p class="mini-game-quiz-question">${miniGameText('choose')}</p>
+                <div class="mini-game-choices">${question.answers.map((answer, index) => `<button class="mini-game-choice" type="button" data-game-action="quiz-answer" data-answer="${index}" ${miniGameState.answered ? 'disabled' : ''}>${answer}</button>`).join('')}</div>
+                ${miniGameState.answered ? `<p class="mini-game-status">${miniGameState.correct ? miniGameText('correct') : `${miniGameText('incorrect')} ${question.answers[question.correct]}`}</p>
+                <button class="mini-game-action" type="button" data-game-action="quiz-next">${miniGameText('next')}</button>` : ''}`;
+            miniGameContent.querySelector('.mini-game-code').textContent = question.code;
+        }
+
+        function renderMemoryGame() {
+            const state = miniGameState;
+            miniGameContent.innerHTML = `<p class="mini-game-intro">${state.won ? miniGameText('memoryWin') : miniGameText('introMemory')}</p>
+                <div class="mini-memory-grid">${state.cards.map((card, index) => {
+                const revealed = state.open.includes(index) || state.matched.includes(index);
+                return `<button class="memory-card${revealed ? ' is-revealed' : ''}${state.matched.includes(index) ? ' is-matched' : ''}" type="button" data-game-action="memory-flip" data-card="${index}" aria-label="${revealed ? card : '…'}">${revealed ? card : '?'}</button>`;
+            }).join('')}</div>
+                <p class="mini-game-status">${miniGameText('moves')}: <strong>${state.moves}</strong> · ${miniGameText('pairs')}: <strong>${state.matched.length / 2}/3</strong></p>
+                ${state.won ? `<button class="mini-game-action" type="button" data-game-action="memory-restart">${miniGameText('playAgain')}</button>` : ''}`;
+        }
+
+        function renderMiniGame() {
+            const language = miniGameLanguage();
+            const title = miniGameNames[activeMiniGame][language];
+            miniGameTitle.textContent = language === 'uz' ? toModernUzbek(title) : title;
+            miniGameWidget.setAttribute('aria-label', miniGameTitle.textContent);
+            miniGameLauncherLabel.textContent = miniGameTitle.textContent;
+            miniGameKicker.textContent = miniGameText('kicker');
+            miniGameClose.setAttribute('aria-label', miniGameText('close'));
+            miniGameLauncher.setAttribute('aria-label', miniGameText('open'));
+            if (activeMiniGame === 'bug') renderBugGame();
+            if (activeMiniGame === 'quiz') renderQuizGame();
+            if (activeMiniGame === 'memory') renderMemoryGame();
+        }
+
+        function startMemoryGame() {
+            clearTimeout(miniGameFlipTimer);
+            const pairs = ['{}', '</>', '=>'];
+            miniGameState = { cards: shuffle([...pairs, ...pairs]), open: [], matched: [], moves: 0, won: false };
+            renderMemoryGame();
+        }
+
+        miniGameContent.addEventListener('click', event => {
+            const button = event.target.closest('[data-game-action]');
+            if (!button) return;
+            const action = button.dataset.gameAction;
+            if (action === 'bug-start') startBugGame();
+            if (action === 'bug-hit' && miniGameState.started) {
+                miniGameState.score += 1;
+                renderBugGame();
+            }
+            if (action === 'quiz-answer' && !miniGameState.answered) {
+                miniGameState.answered = true;
+                miniGameState.correct = Number(button.dataset.answer) === miniGameState.question.correct;
+                renderQuizGame();
+            }
+            if (action === 'quiz-next') {
+                miniGameState.question = quizQuestions[Math.floor(Math.random() * quizQuestions.length)];
+                miniGameState.answered = false;
+                miniGameState.correct = false;
+                renderQuizGame();
+            }
+            if (action === 'memory-restart') startMemoryGame();
+            if (action === 'memory-flip') {
+                const index = Number(button.dataset.card);
+                const state = miniGameState;
+                if (state.open.length >= 2 || state.open.includes(index) || state.matched.includes(index)) return;
+                state.open.push(index);
+                renderMemoryGame();
+                if (state.open.length === 2) {
+                    state.moves += 1;
+                    const [first, second] = state.open;
+                    if (state.cards[first] === state.cards[second]) {
+                        state.matched.push(first, second);
+                        state.open = [];
+                        state.won = state.matched.length === state.cards.length;
+                        renderMemoryGame();
+                    } else {
+                        miniGameFlipTimer = setTimeout(() => {
+                            state.open = [];
+                            renderMemoryGame();
+                        }, 700);
+                    }
+                }
+            }
+        });
+
+        miniGameClose.addEventListener('click', () => {
+            miniGameCard.hidden = true;
+            miniGameLauncher.hidden = false;
+        });
+        miniGameLauncher.addEventListener('click', () => {
+            miniGameCard.hidden = false;
+            miniGameLauncher.hidden = true;
+            if (!ambientPanel.hidden) {
+                ambientPanel.hidden = true;
+                ambientToggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+        document.addEventListener('portfolio-language-change', renderMiniGame);
+        document.addEventListener('portfolio-effects-open', () => {
+            miniGameCard.hidden = true;
+            miniGameLauncher.hidden = false;
+        });
+
+        activeMiniGame = pickMiniGame();
+        miniGameCard.hidden = true;
+        miniGameLauncher.hidden = false;
+        if (activeMiniGame === 'bug') miniGameState = { started: false, finished: false, score: 0, seconds: 10 };
+        if (activeMiniGame === 'quiz') miniGameState = { question: quizQuestions[Math.floor(Math.random() * quizQuestions.length)], answered: false, correct: false };
+        if (activeMiniGame === 'memory') startMemoryGame();
+        renderMiniGame();
+
+        // ===== CODE RUSH: timed code-completion arcade =====
+        document.removeEventListener('portfolio-language-change', renderMiniGame);
+        const codeRushCopy = {
+            title: { uz: 'Kod poygasi', ru: 'Кодовый спринт', en: 'Code Rush' },
+            bugTitle: { uz: 'Bug ovchisi', ru: 'Охотник на баги', en: 'Bug Hunter' },
+            typeTitle: { uz: 'Kod tezligi', ru: 'Скорость кода', en: 'Typing Sprint' },
+            open: { uz: 'O‘yinni ochish', ru: 'Открыть игру', en: 'Open game' },
+            close: { uz: 'O‘yinni yig‘ish', ru: 'Свернуть игру', en: 'Minimize game' },
+            kicker: { uz: 'KOD ARENASI', ru: 'КОДОВАЯ АРЕНА', en: 'CODE ARENA' },
+            intro: { uz: '30 soniyada koddagi bo‘sh joylarni to‘ldiring. Tez va aniq javob bering!', ru: 'Заполни пропуски в коде за 30 секунд. Отвечай быстро и точно!', en: 'Complete the code in 30 seconds. Be quick and accurate!' },
+            bugIntro: { uz: 'Koddagi xatoni toping va to‘g‘ri ifodani tanlang!', ru: 'Найди ошибку в коде и выбери правильный вариант!', en: 'Spot the bug and choose the correct fix!' },
+            typeIntro: { uz: 'Ko‘rsatilgan kod qismini klaviaturada tez yozing!', ru: 'Быстро набери нужный фрагмент кода!', en: 'Type the missing code fragment as fast as you can!' },
+            start: { uz: 'Poygani boshlash', ru: 'Начать спринт', en: 'Start the run' },
+            resume: { uz: 'Davom ettirish', ru: 'Продолжить', en: 'Resume run' },
+            score: { uz: 'Ochko', ru: 'Очки', en: 'Score' },
+            streak: { uz: 'Ketma-ket', ru: 'Серия', en: 'Streak' },
+            seconds: { uz: 'soniya', ru: 'сек', en: 'sec' },
+            lives: { uz: 'Jon', ru: 'Жизни', en: 'Lives' },
+            round: { uz: 'RAUND', ru: 'РАУНД', en: 'ROUND' },
+            task: { uz: 'Bo‘sh joyga mos kodni tanlang:', ru: 'Выбери код для пропуска:', en: 'Choose the code that completes the blank:' },
+            bugTask: { uz: 'Xatoni tuzatadigan ifodani tanlang:', ru: 'Выбери исправление для ошибки:', en: 'Choose the fix for the bug:' },
+            typeTask: { uz: 'Bo‘sh joy o‘rniga shu ifodani yozing:', ru: 'Введи выражение для пропуска:', en: 'Type the missing expression:' },
+            submit: { uz: 'Tekshirish', ru: 'Проверить', en: 'Check' },
+            typePlaceholder: { uz: 'Kod qismini yozing…', ru: 'Введи код…', en: 'Type the code…' },
+            correct: { uz: 'Ajoyib!', ru: 'Отлично!', en: 'Nice!' },
+            wrong: { uz: 'Xato:', ru: 'Ошибка:', en: 'Not quite:' },
+            gameOver: { uz: 'Poyga tugadi!', ru: 'Спринт окончен!', en: 'Run over!' },
+            finalScore: { uz: 'Yakuniy ochko', ru: 'Итоговый счёт', en: 'Final score' },
+            best: { uz: 'Eng yaxshi', ru: 'Рекорд', en: 'Best' },
+            playAgain: { uz: 'Qayta o‘ynash', ru: 'Играть снова', en: 'Play again' },
+            highScore: { uz: 'Rekord', ru: 'Рекорд', en: 'Best' },
+            rules: { uz: '3 jon · 30 soniya · 3 ta ketma-ket to‘g‘ri javobdan keyin 2× ochko', ru: '3 жизни · 30 секунд · x2 очки за серию из 3 верных ответов', en: '3 lives · 30 seconds · 2× points after a 3-answer streak' },
+            paused: { uz: 'Poyga pauzada', ru: 'Спринт на паузе', en: 'Run paused' }
+        };
+        const codeRushQuestions = [
+            { id: 'js-map', tag: 'JAVASCRIPT', code: 'const doubled = [1, 2].___(n => n * 2);', choices: ['map', 'filter', 'push'], answer: 'map' },
+            { id: 'js-reduce', tag: 'JAVASCRIPT', code: 'const total = [2, 3].___((sum, n) => sum + n, 0);', choices: ['forEach', 'reduce', 'find'], answer: 'reduce' },
+            { id: 'js-strict', tag: 'JAVASCRIPT', code: 'if (user.id ___ 7) { allow(); }', choices: ['=', '==', '==='], answer: '===' },
+            { id: 'js-async', tag: 'JAVASCRIPT', code: 'fetch(url).then(response => response.___());', choices: ['json', 'textContent', 'parse'], answer: 'json' },
+            { id: 'js-nullish', tag: 'JAVASCRIPT', code: 'const name = user.name ___ "Guest";', choices: ['??', '=>', '&&='], answer: '??' },
+            { id: 'py-len', tag: 'PYTHON', code: 'count = ___(["a", "b", "c"])', choices: ['size', 'len', 'count'], answer: 'len' },
+            { id: 'py-return', tag: 'PYTHON', code: 'def add(a, b):\n    return ___', choices: ['a + b', 'a ++ b', 'sum(a, b)'], answer: 'a + b' },
+            { id: 'py-dict', tag: 'PYTHON', code: 'user = {"name": "Ali"}\nprint(user[___])', choices: ['"name"', '0', '.name'], answer: '"name"' },
+            { id: 'css-flex', tag: 'CSS', code: '.menu { display: ___; }', choices: ['flex', 'row', 'wrap'], answer: 'flex' },
+            { id: 'css-grid', tag: 'CSS', code: '.cards { display: grid; grid-template-columns: repeat(2, ___); }', choices: ['auto', '1fr', '100%'], answer: '1fr' },
+            { id: 'sql-where', tag: 'SQL', code: 'SELECT * FROM users ___ active = TRUE;', choices: ['WHERE', 'ORDER', 'GROUP'], answer: 'WHERE' },
+            { id: 'sql-order', tag: 'SQL', code: 'SELECT name FROM users ORDER BY name ___;', choices: ['ASC', 'FROM', 'SET'], answer: 'ASC' }
+        ];
+        const codeRushLang = () => currentLanguage === 'ru' ? 'ru' : currentLanguage === 'en' ? 'en' : 'uz';
+        const rushText = key => {
+            const value = codeRushCopy[key][codeRushLang()];
+            return codeRushLang() === 'uz' ? toModernUzbek(value) : value;
+        };
+        const shuffleRushQuestions = () => shuffle(codeRushQuestions);
+        const codeRushModes = ['rush', 'bug', 'type'];
+        function pickCodeRushMode() {
+            let previousMode = '';
+            try {
+                previousMode = localStorage.getItem('portfolio-code-rush-mode') || '';
+            } catch (error) {
+                // Mode variety still works without storage.
+            }
+            const availableModes = codeRushModes.filter(mode => mode !== previousMode);
+            const selectedMode = availableModes[Math.floor(Math.random() * availableModes.length)];
+            try {
+                localStorage.setItem('portfolio-code-rush-mode', selectedMode);
+            } catch (error) {
+                // The selected mode remains active for this page.
+            }
+            return selectedMode;
+        }
+        let codeRushDeck = [];
+        let codeRushMode = 'rush';
+        let codeRushTimer = null;
+        let codeRushAdvanceTimer = null;
+        let codeRushState = {};
+
+        function prepareCodeRushDeck() {
+            codeRushDeck = shuffleRushQuestions();
+            let previousQuestion = '';
+            try {
+                previousQuestion = localStorage.getItem('portfolio-code-rush-first-question') || '';
+            } catch (error) {
+                // Random question order still works when storage is unavailable.
+            }
+            if (codeRushDeck[0].id === previousQuestion) {
+                [codeRushDeck[0], codeRushDeck[1]] = [codeRushDeck[1], codeRushDeck[0]];
+            }
+            try {
+                localStorage.setItem('portfolio-code-rush-first-question', codeRushDeck[0].id);
+                localStorage.removeItem('portfolio-last-mini-game');
+            } catch (error) {
+                // The run remains playable without saved history.
+            }
+        }
+
+        function renderCodeRush() {
+            const lang = codeRushLang();
+            const modeTitleKey = codeRushMode === 'bug' ? 'bugTitle' : codeRushMode === 'type' ? 'typeTitle' : 'title';
+            const modeIntroKey = codeRushMode === 'bug' ? 'bugIntro' : codeRushMode === 'type' ? 'typeIntro' : 'intro';
+            const modeTaskKey = codeRushMode === 'bug' ? 'bugTask' : codeRushMode === 'type' ? 'typeTask' : 'task';
+            const title = lang === 'uz' ? toModernUzbek(codeRushCopy[modeTitleKey][lang]) : codeRushCopy[modeTitleKey][lang];
+            miniGameTitle.textContent = title;
+            miniGameKicker.textContent = rushText('kicker');
+            miniGameWidget.setAttribute('aria-label', title);
+            miniGameWidget.dataset.gameMode = codeRushMode;
+            miniGameLauncherLabel.textContent = title;
+            miniGameClose.setAttribute('aria-label', rushText('close') || 'Minimize');
+            miniGameLauncher.setAttribute('aria-label', rushText('open') || 'Open mini game');
+
+            if (codeRushState.paused) {
+                miniGameContent.innerHTML = `<div class="code-rush-start"><span class="code-rush-emblem">Ⅱ</span><p class="mini-game-intro">${rushText('paused')}</p><button class="mini-game-action" type="button" data-rush-action="resume">${rushText('resume')}</button></div>`;
+                return;
+            }
+            if (codeRushState.over) {
+                miniGameContent.innerHTML = `<div class="code-rush-result"><span class="code-rush-emblem">${codeRushState.score >= 1000 ? '✦' : '⌁'}</span><p class="code-rush-result-title">${rushText('gameOver')}</p><div class="code-rush-final-score">${codeRushState.score}</div><p class="mini-game-status">${rushText('finalScore')} · ${rushText('best')}: ${codeRushState.best}</p><button class="mini-game-action" type="button" data-rush-action="restart">${rushText('playAgain')}</button></div>`;
+                return;
+            }
+            if (!codeRushState.started) {
+                const emblem = codeRushMode === 'bug' ? '🐞' : codeRushMode === 'type' ? '⌨' : '⚡';
+                miniGameContent.innerHTML = `<div class="code-rush-start"><span class="code-rush-emblem">${emblem}</span><p class="mini-game-intro">${rushText(modeIntroKey)}</p><div class="code-rush-rules">${rushText('rules')}</div><button class="mini-game-action" type="button" data-rush-action="start">${rushText('start')}</button><p class="mini-game-status">${rushText('highScore')}: <strong>${codeRushState.best || 0}</strong></p></div>`;
+                return;
+            }
+
+            const question = codeRushDeck[codeRushState.index];
+            const multiplier = codeRushState.combo >= 3 ? 2 : 1;
+            const choicesMarkup = codeRushMode === 'type'
+                ? `<div class="code-rush-type-row"><input class="code-rush-input" type="text" autocomplete="off" spellcheck="false" placeholder="${rushText('typePlaceholder')}" aria-label="${rushText('typePlaceholder')}" ${codeRushState.locked ? 'disabled' : ''}><button class="mini-game-action" type="button" data-rush-action="submit" ${codeRushState.locked ? 'disabled' : ''}>${rushText('submit')}</button></div>`
+                : `<div class="code-rush-choices">${question.choices.map((choice, index) => `<button class="mini-game-choice${codeRushState.locked && choice === question.answer ? ' is-correct' : ''}${codeRushState.locked && choice === codeRushState.selected && !codeRushState.correct ? ' is-wrong' : ''}" type="button" data-rush-answer="${index}" ${codeRushState.locked ? 'disabled' : ''}><kbd>${index + 1}</kbd>${choice.replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]))}</button>`).join('')}</div>`;
+            miniGameContent.innerHTML = `<div class="code-rush-hud">
+                    <div class="code-rush-stat"><span>${rushText('score')}</span><strong>${codeRushState.score}</strong></div>
+                    <div class="code-rush-stat"><span>${rushText('streak')}</span><strong>${codeRushState.combo} ${multiplier > 1 ? '×2' : ''}</strong></div>
+                    <div class="code-rush-stat code-rush-lives"><span>${rushText('lives')}</span><strong>${'♥'.repeat(codeRushState.lives)}<i>${'♥'.repeat(3 - codeRushState.lives)}</i></strong></div>
+                </div>
+                <div class="code-rush-time"><span style="width:${(codeRushState.seconds / 30) * 100}%"></span></div>
+                <div class="code-rush-meta"><span>${question.tag}</span><span>${rushText('round')} ${codeRushState.index + 1}</span><strong>${codeRushState.seconds}${rushText('seconds')}</strong></div>
+                <p class="mini-game-quiz-question">${rushText(modeTaskKey)}</p>
+                <pre class="mini-game-code code-rush-snippet"></pre>
+                ${choicesMarkup}
+                ${codeRushState.feedback ? `<p class="code-rush-feedback ${codeRushState.correct ? 'is-good' : 'is-bad'}">${codeRushState.feedback}</p>` : ''}`;
+            miniGameContent.querySelector('.code-rush-snippet').textContent = question.code;
+            const input = miniGameContent.querySelector('.code-rush-input');
+            if (input) input.value = codeRushState.typed || '';
+        }
+
+        function saveCodeRushBest() {
+            let best = 0;
+            try {
+                best = Number(localStorage.getItem('portfolio-code-rush-best')) || 0;
+                if (codeRushState.score > best) best = codeRushState.score;
+                localStorage.setItem('portfolio-code-rush-best', String(best));
+            } catch (error) {
+                // High-score storage is optional.
+            }
+            codeRushState.best = best;
+        }
+
+        function finishCodeRush() {
+            clearInterval(codeRushTimer);
+            clearTimeout(codeRushAdvanceTimer);
+            codeRushState.started = false;
+            codeRushState.paused = false;
+            codeRushState.over = true;
+            saveCodeRushBest();
+            renderCodeRush();
+        }
+
+        function tickCodeRush() {
+            clearInterval(codeRushTimer);
+            codeRushTimer = setInterval(() => {
+                if (!codeRushState.started) return;
+                codeRushState.seconds -= 1;
+                if (codeRushState.seconds <= 0) {
+                    finishCodeRush();
+                    return;
+                }
+                renderCodeRush();
+            }, 1000);
+        }
+
+        function startCodeRush() {
+            clearInterval(codeRushTimer);
+            clearTimeout(codeRushAdvanceTimer);
+            prepareCodeRushDeck();
+            codeRushState = { started: true, paused: false, over: false, score: 0, combo: 0, lives: 3, seconds: 30, index: 0, locked: false, correct: false, selected: '', feedback: '', best: codeRushState.best || 0 };
+            renderCodeRush();
+            tickCodeRush();
+        }
+
+        function answerCodeRush(index) {
+            if (!codeRushState.started || codeRushState.locked) return;
+            const question = codeRushDeck[codeRushState.index];
+            const selected = codeRushMode === 'type' ? String(index).trim() : question.choices[index];
+            codeRushState.locked = true;
+            codeRushState.selected = selected;
+            codeRushState.correct = selected.toLowerCase() === question.answer.toLowerCase();
+            if (codeRushState.correct) {
+                codeRushState.combo += 1;
+                const points = codeRushState.combo >= 3 ? 200 : 100;
+                codeRushState.score += points;
+                codeRushState.feedback = `${rushText('correct')} +${points}${points === 200 ? ' · ×2' : ''}`;
+            } else {
+                codeRushState.lives -= 1;
+                codeRushState.combo = 0;
+                codeRushState.feedback = `${rushText('wrong')} ${question.answer}`;
+            }
+            renderCodeRush();
+            codeRushAdvanceTimer = setTimeout(() => {
+                if (codeRushState.lives <= 0) {
+                    finishCodeRush();
+                    return;
+                }
+                codeRushState.index += 1;
+                if (codeRushState.index >= codeRushDeck.length) {
+                    prepareCodeRushDeck();
+                    codeRushState.index = 0;
+                }
+                codeRushState.locked = false;
+                codeRushState.feedback = '';
+                codeRushState.typed = '';
+                renderCodeRush();
+            }, 650);
+        }
+
+        function pauseCodeRush() {
+            if (!codeRushState.started) return;
+            clearInterval(codeRushTimer);
+            clearTimeout(codeRushAdvanceTimer);
+            codeRushState.started = false;
+            codeRushState.paused = true;
+            renderCodeRush();
+        }
+
+        function resumeCodeRush() {
+            if (!codeRushState.paused) return;
+            codeRushState.paused = false;
+            codeRushState.started = true;
+            renderCodeRush();
+            tickCodeRush();
+        }
+
+        miniGameContent.addEventListener('click', event => {
+            const answer = event.target.closest('[data-rush-answer]');
+            if (answer) {
+                answerCodeRush(Number(answer.dataset.rushAnswer));
+                return;
+            }
+            const action = event.target.closest('[data-rush-action]')?.dataset.rushAction;
+            if (action === 'start' || action === 'restart') startCodeRush();
+            if (action === 'resume') resumeCodeRush();
+            if (action === 'submit') answerCodeRush(miniGameContent.querySelector('.code-rush-input')?.value || '');
+        });
+        miniGameContent.addEventListener('input', event => {
+            if (event.target.matches('.code-rush-input')) codeRushState.typed = event.target.value;
+        });
+        miniGameContent.addEventListener('keydown', event => {
+            if (event.target.matches('.code-rush-input') && event.key === 'Enter') {
+                event.preventDefault();
+                answerCodeRush(event.target.value);
+            }
+        });
+        miniGameClose.addEventListener('click', pauseCodeRush);
+        miniGameLauncher.addEventListener('click', resumeCodeRush);
+        document.addEventListener('portfolio-effects-open', pauseCodeRush);
+        document.addEventListener('portfolio-language-change', renderCodeRush);
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) pauseCodeRush();
+        });
+        let savedCodeRushBest = 0;
+        try {
+            savedCodeRushBest = Number(localStorage.getItem('portfolio-code-rush-best')) || 0;
+        } catch (error) {
+            // A local high score is optional.
+        }
+        codeRushMode = pickCodeRushMode();
+        codeRushState = { started: false, paused: false, over: false, score: 0, combo: 0, lives: 3, seconds: 30, index: 0, best: savedCodeRushBest };
+        prepareCodeRushDeck();
+        renderCodeRush();
+        miniGameCard.hidden = false;
+        miniGameLauncher.hidden = true;
     </script>
 </body>
 
